@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-LCA Mining Tool - SIH2025</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app">
+        <header class="header">
+            <div class="container">
+                <h1 class="app-title">🌱 AI-LCA Mining Tool - SIH2025</h1>
+                <div class="header-actions">
+                    <button class="btn btn-primary" onclick="exportData()">📊 Export Report</button>
+                </div>
+            </div>
+        </header>
+
+        <nav class="nav">
+            <div class="container">
+                <div class="nav-tabs">
+                    <button class="nav-tab active" onclick="showTab('dashboard')">📈 Dashboard</button>
+                    <button class="nav-tab" onclick="showTab('calculator')">🧮 LCA Calculator</button>
+                    <button class="nav-tab" onclick="showTab('optimization')">🤖 AI Optimization</button>
+                    <button class="nav-tab" onclick="showTab('circular')">♻️ Circular Economy</button>
+                    <button class="nav-tab" onclick="showTab('reports')">📋 Reports</button>
+                </div>
+            </div>
+        </nav>
+
+        <main class="main">
+            <!-- Dashboard Tab -->
+            <div class="tab-content active" id="dashboard">
+                <div class="container">
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <h3>Total Projects</h3>
+                            <div class="metric-value" id="totalProjects">12</div>
+                        </div>
+                        <div class="metric-card">
+                            <h3>CO2 Saved (tons)</h3>
+                            <div class="metric-value" id="co2Saved">2,450</div>
+                        </div>
+                        <div class="metric-card">
+                            <h3>Water Saved (m³)</h3>
+                            <div class="metric-value" id="waterSaved">8,920</div>
+                        </div>
+                        <div class="metric-card">
+                            <h3>Energy Efficiency</h3>
+                            <div class="metric-value" id="energyEff">35%</div>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-container">
+                        <canvas id="dashboardChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LCA Calculator Tab -->
+            <div class="tab-content" id="calculator">
+                <div class="container">
+                    <div class="calculator-grid">
+                        <div class="input-section">
+                            <h3>🏭 Production Parameters</h3>
+                            
+                            <label>Metal Type:</label>
+                            <select id="metalType" onchange="updateCalculations()">
+                                <option value="copper">Copper</option>
+                                <option value="aluminum">Aluminum</option>
+                                <option value="steel">Steel/Iron</option>
+                                <option value="zinc">Zinc</option>
+                                <option value="lead">Lead</option>
+                            </select>
+
+                            <label>Production Method:</label>
+                            <select id="productionMethod" onchange="updateCalculations()">
+                                <option value="primary">Primary (from ore)</option>
+                                <option value="recycled">Recycled</option>
+                            </select>
+
+                            <label>Production Volume (tons):</label>
+                            <input type="number" id="productionVolume" value="1000" onchange="updateCalculations()">
+
+                            <label>Ore Grade (%):</label>
+                            <input type="number" id="oreGrade" value="0.8" step="0.1" onchange="updateCalculations()">
+
+                            <label>Recovery Rate (%):</label>
+                            <input type="number" id="recoveryRate" value="85" onchange="updateCalculations()">
+
+                            <button class="btn btn-primary" onclick="runLCA()">🔄 Calculate LCA</button>
+                        </div>
+
+                        <div class="results-section">
+                            <h3>📊 Environmental Impact Results</h3>
+                            <div id="lcaResults">
+                                <div class="result-card">
+                                    <h4>CO2 Emissions</h4>
+                                    <div class="result-value" id="co2Result">0 kg CO2/ton</div>
+                                </div>
+                                <div class="result-card">
+                                    <h4>Water Usage</h4>
+                                    <div class="result-value" id="waterResult">0 m³/ton</div>
+                                </div>
+                                <div class="result-card">
+                                    <h4>Energy Usage</h4>
+                                    <div class="result-value" id="energyResult">0 kWh/ton</div>
+                                </div>
+                                <div class="result-card">
+                                    <h4>Waste Generated</h4>
+                                    <div class="result-value" id="wasteResult">0 tons/ton</div>
+                                </div>
+                            </div>
+                            <canvas id="impactChart" style="margin-top: 20px;"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Optimization Tab -->
+            <div class="tab-content" id="optimization">
+                <div class="container">
+                    <h3>🤖 AI-Powered Optimization</h3>
+                    
+                    <div class="ai-section">
+                        <label>AI Algorithm:</label>
+                        <select id="aiAlgorithm">
+                            <option value="neural_network">Neural Network Optimization</option>
+                            <option value="random_forest">Random Forest Prediction</option>
+                            <option value="genetic_algorithm">Genetic Algorithm</option>
+                            <option value="linear_regression">Linear Regression</option>
+                        </select>
+
+                        <label>Optimization Target:</label>
+                        <select id="optimizationTarget">
+                            <option value="minimize_co2">Minimize CO2 Emissions</option>
+                            <option value="minimize_water">Minimize Water Usage</option>
+                            <option value="minimize_energy">Minimize Energy Consumption</option>
+                            <option value="maximize_efficiency">Maximize Overall Efficiency</option>
+                        </select>
+
+                        <button class="btn btn-primary" onclick="runAIOptimization()">🚀 Run AI Optimization</button>
+                    </div>
+
+                    <div id="optimizationResults" style="margin-top: 20px;">
+                        <h4>💡 AI Recommendations</h4>
+                        <div id="aiRecommendations"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Circular Economy Tab -->
+            <div class="tab-content" id="circular">
+                <div class="container">
+                    <h3>♻️ Circular Economy Analysis</h3>
+                    
+                    <div class="circular-grid">
+                        <div class="recycling-section">
+                            <h4>📈 Recycling Optimization</h4>
+                            <label>Current Recycling Rate (%):</label>
+                            <input type="number" id="recyclingRate" value="50" onchange="updateCircularEconomy()">
+                            
+                            <label>Target Recycling Rate (%):</label>
+                            <input type="number" id="targetRecycling" value="75" onchange="updateCircularEconomy()">
+
+                            <div class="circular-benefits" id="circularBenefits">
+                                <div class="benefit-item">CO2 Reduction: <span id="co2Reduction">0%</span></div>
+                                <div class="benefit-item">Energy Savings: <span id="energySavings">0%</span></div>
+                                <div class="benefit-item">Cost Savings: <span id="costSavings">$0</span></div>
+                            </div>
+                        </div>
+
+                        <canvas id="circularChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reports Tab -->
+            <div class="tab-content" id="reports">
+                <div class="container">
+                    <h3>📋 Compliance Reports</h3>
+                    
+                    <div class="compliance-grid">
+                        <div class="compliance-card">
+                            <h4>ISO 14040/14044</h4>
+                            <div class="compliance-score">95%</div>
+                            <div class="compliance-status">✅ Compliant</div>
+                        </div>
+                        <div class="compliance-card">
+                            <h4>EU CSRD</h4>
+                            <div class="compliance-score">85%</div>
+                            <div class="compliance-status">⚠️ Needs Improvement</div>
+                        </div>
+                        <div class="compliance-card">
+                            <h4>GHG Protocol</h4>
+                            <div class="compliance-score">92%</div>
+                            <div class="compliance-status">✅ Compliant</div>
+                        </div>
+                    </div>
+
+                    <div class="report-actions">
+                        <button class="btn btn-primary" onclick="generateReport('iso')">Generate ISO Report</button>
+                        <button class="btn btn-primary" onclick="generateReport('sustainability')">Generate Sustainability Report</button>
+                        <button class="btn btn-primary" onclick="generateReport('executive')">Generate Executive Summary</button>
+                    </div>
+
+                    <div id="reportPreview" style="margin-top: 20px;"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
