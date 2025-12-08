@@ -1,4 +1,4 @@
-# AI-LCA Mining Tool - SIH2025
+# AI-LCA Mining Tool 
 
 🌱 **AI-Driven Life Cycle Assessment Tool for Mining & Metallurgy Sustainability**
 
