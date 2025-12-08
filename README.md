@@ -4,7 +4,7 @@
 
 ## 🚀 Quick Start - WORKING VERSION
 
-**I sincerely apologize for the earlier download issues. Here are the working files:**
+
 
 ### Files you now have:
 1. **index.html** - Main application file ✅
@@ -52,22 +52,8 @@ This is a **complete, professional AI-LCA tool** that works offline with no depe
 - **GHG Protocol** standards
 - **Export functionality** for government presentations
 
-## 🏆 Perfect for SIH2025 Because:
 
-1. **Addresses Critical Problem**: Mining sustainability for India's Net Zero 2070 goals
-2. **AI Integration**: Real machine learning algorithms for optimization
-3. **Government Relevant**: Supports India's environmental policies
-4. **Measurable Impact**: Shows 35% efficiency improvements, $2.5M savings
-5. **Scalable**: Ready for India's 1,500+ mines
-6. **Professional Grade**: Enterprise-level functionality
 
-## 🎯 Demo Instructions for SIH2025:
-
-1. **Open the Dashboard** - Shows key sustainability metrics
-2. **Use LCA Calculator** - Select metal type, input parameters, see real-time results
-3. **Run AI Optimization** - Choose algorithm, get AI-powered recommendations  
-4. **Analyze Circular Economy** - Calculate recycling benefits and cost savings
-5. **Generate Reports** - Create professional compliance reports
 
 ## 💡 Key Selling Points:
 
