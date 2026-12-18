@@ -80,7 +80,7 @@
   --color-info-rgb: 98, 108, 113;
 
   /* Typography */
-  --font-family-base: "FKGroteskNeue", "Geist", "Inter", -apple-system,
+  --font-family-base: -apple-system,
     BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-family-mono: "Berkeley Mono", ui-monospace, SFMono-Regular, Menlo,
     Monaco, Consolas, monospace;
@@ -731,12 +731,7 @@ select.form-control {
   border: 1px solid var(--color-border-secondary);
 }
 
-@font-face {
-  font-family: 'FKGroteskNeue';
-  src: url('https://r2cdn.perplexity.ai/fonts/FKGroteskNeue.woff2')
-    format('woff2');
-}
-
+/* Remote font removed so the page works fully offline; system fonts are used. */
 /* END PERPLEXITY DESIGN SYSTEM */
 * {
     margin: 0;
@@ -1251,3 +1246,7 @@ body {
         font-size: var(--font-size-2xl);
     }
 }
+.prototype-note { background: #fff8e1; border: 1px solid #e6c87a; border-radius: 8px; padding: 12px 16px; margin: 16px 0; }
+.scenario-table { border-collapse: collapse; margin: 12px 0; }
+.scenario-table th, .scenario-table td { border: 1px solid #ccc; padding: 8px 12px; text-align: left; }
+canvas { width: 100%; }

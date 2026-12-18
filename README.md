@@ -1,90 +1,59 @@
-# AI-LCA Mining Tool 
+# LCA Mining Calculator (student prototype)
 
-🌱 **AI-Driven Life Cycle Assessment Tool for Mining & Metallurgy Sustainability**
+A small static web page that estimates the environmental impact of producing
+metal - CO2, energy, water and waste - for primary production (from ore)
+versus the recycled route (from scrap). I started this around a Smart India
+Hackathon 2025 idea on life cycle assessment for mining.
 
-## 🚀 Quick Start - WORKING VERSION
+**Important:** all the impact factors in `app.js` are illustrative sample
+values I put in to demonstrate the calculation. They are not measured plant
+data, this is not an ISO 14040/14044 study, and the numbers should not be
+used for any real reporting.
 
+## Run it
 
+No build step and no dependencies - just open `index.html` in a browser.
+It works offline (charts are drawn with plain canvas; earlier versions
+loaded Chart.js and a font from CDNs, which I removed).
 
-### Files you now have:
-1. **index.html** - Main application file ✅
-2. **style.css** - Styling and responsive design ✅  
-3. **app.js** - JavaScript application logic ✅
-4. **README.md** - This instruction file ✅
+## How the calculation works
 
-### To run the software:
+- Front-end steps (extraction, crushing, grinding, flotation) have factors
+  **per ton of ore**.
+- Ore needed per ton of metal = `1 / (ore grade x recovery rate)`, so a
+  lower grade or recovery means more ore moved and processed per ton of
+  metal. This is the main driver for low-grade ores like copper.
+- Smelting and refining factors are **per ton of metal**.
+- Waste includes tailings: roughly all the ore mass that isn't metal.
+- The recycled route uses a simple per-ton factor set per metal.
+- The Recycling tab blends the two routes: if a bigger share of output
+  comes from scrap, how much do CO2 and energy per ton drop?
 
-**Option 1 (Simplest):**
-1. Download all 4 files above to the same folder
-2. Double-click `index.html`
-3. It will open in your browser and work immediately!
+Metal defaults (typical ore grade / recovery) are filled in when you pick a
+metal, and you can edit them.
 
-**Option 2 (Recommended for best performance):**
-1. Download all files to a folder
-2. Open command prompt/terminal in that folder
-3. Run: `python -m http.server 8000` (Windows) or `python3 -m http.server 8000` (Mac/Linux)
-4. Open browser and go to: `http://localhost:8000`
+## Tests
 
-## ✅ What This Software Does
+The calculation functions are plain JavaScript and can be tested with Node:
 
-This is a **complete, professional AI-LCA tool** that works offline with no dependencies:
+```bash
+node --test tests/calculator.test.js
+```
 
-### 🤖 AI Features:
-- **Neural Networks** for optimization (25% efficiency improvement)
-- **Random Forest** predictions (15% efficiency improvement)
-- **Genetic Algorithms** for optimization (35% efficiency improvement)
-- **Linear Regression** analysis (10% efficiency improvement)
+## Files
 
-### 📊 LCA Calculations:
-- **5 Metal Types**: Copper, Aluminum, Steel, Zinc, Lead
-- **Primary vs Recycled** production methods
-- **Real-time environmental impact** calculations
-- **Water usage, CO2 emissions, energy consumption** tracking
+- `index.html` - page structure and tabs
+- `app.js` - factors, calculation functions, UI wiring
+- `style.css` - styling
+- `tests/calculator.test.js` - unit tests for the math
+- `pdf_65a3e262.pdf` - reference PDF from the original project work
 
-### ♻️ Circular Economy:
-- **Recycling optimization** calculations
-- **Cost-benefit analysis** for circular practices
-- **Waste reduction** modeling
+## Limitations / next steps
 
-### 📋 Compliance Reporting:
-- **ISO 14040/14044** compliance reports
-- **EU CSRD** sustainability reporting  
-- **GHG Protocol** standards
-- **Export functionality** for government presentations
-
-
-
-
-## 💡 Key Selling Points:
-
-- **First AI-integrated LCA tool** for Indian mining sector
-- **Real-time optimization** using advanced ML algorithms
-- **Full ISO standards compliance** for international credibility  
-- **Immediate deployment ready** across India's mining operations
-- **Quantifiable benefits**: 35% efficiency, 60% waste reduction
-
-## 🛠️ Technical Specs:
-
-- **Frontend**: HTML5, CSS3, JavaScript (ES6+)
-- **Visualization**: Chart.js for interactive charts
-- **AI Models**: Embedded algorithms with real optimization logic
-- **Standards**: ISO 14040/14044 compliant calculations
-- **Data**: Real mining industry datasets embedded
-
-## 📞 If You Need Help:
-
-This software is **complete and ready to use**. If any file doesn't work:
-
-1. Make sure all files are in the same folder
-2. Use Chrome or Firefox browser (latest versions)
-3. If using local server method, make sure Python is installed
-
-## 🎉 Success Guarantee:
-
-This tool demonstrates:
-- ✅ Advanced AI integration in environmental assessment
-- ✅ Real-world problem solving for Indian mining industry  
-- ✅ Professional software development skills
-- ✅ Understanding of sustainability challenges
-- ✅ Innovation ready for government implementation
-
+- Sample factors only. A real version would need sourced emission factors
+  (e.g. from published LCA databases) with references for each value.
+- No transport, electricity-grid mix, or chemical inputs modelled yet.
+- Single average ore body; no variation over mine life.
+- Next step if I continue this: replace factors with cited values, add
+  grid-mix selection for electricity, and sensitivity ranges instead of
+  single-point estimates.
